@@ -1,0 +1,68 @@
+
+/*
+ * Cores — nesta fase, o pedido do usuário mudou de "mesmo MÉTODO do Lythra,
+ * paleta própria" (Fase 1) para "mesmos TOKENS do Lythra, valor por valor".
+ * Este arquivo mantém os mesmos nomes de tokens e a mesma separação
+ * primitivo/semântico, com uma identidade visual própria inspirada em
+ * elementos da arquitetura e decoração árabe: branco, verde esmeralda,
+ * dourado, vermelho rubi e tons de marrom.
+ *
+ * Isso significa abandonar de propósito a identidade escura/glass que o app
+ * tinha antes (Fases 1-8): o novo tema é CLARO, com predominância de branco
+ * e off-white, detalhes dourados e cores profundas para criar contraste.
+ *
+ * Contraste: as combinações de texto e fundo devem ser verificadas pela
+ * fórmula de luminância relativa do WCAG antes da publicação.
+ */
+
+/* Variáveis globais (CSS custom properties): declaradas UMA vez aqui e usadas
+ * em todo o projeto com `var(--nome)`. Para mudar uma cor do app inteiro, só
+ * este arquivo precisa ser editado. Cores em hexadecimal: `#rrggbb`
+ * (vermelho, verde e azul, cada um de 00 a ff). */
+:root {
+  /* ---- Neutros: fundo, superfície e texto -------------------------------
+   * Paleta em branco, marfim e tons dourados quentes — as cores que
+   * cobrem mais área de tela, por isso as mais "invisíveis" de todas. */
+  --background: #FFFEFA; /* fundo mais distante — atrás de tudo */
+  --surface: #FFFFFF; /* fundo de card/painel — uma camada acima do background */
+  --surface-raised: #FFF8E8; /* fundo de modal/dropdown — mais uma camada acima */
+  --on-surface: #39291E; /* texto principal sobre qualquer superfície neutra */
+  --on-surface-muted: #75604B; /* texto secundário — mesma família, menor contraste de propósito */
+  --outline: #D9BD83; /* bordas e divisores dourados */
+
+  /* ---- Cores de marca ("primitivas") ------------------------------------
+   * Cada uma com seu par `on-<cor>` logo ao lado — nunca uma sem a outra.
+   * O par `on-<cor>` é a cor de TEXTO a usar POR CIMA da cor de fundo. */
+  --primary: #174735; /* verde esmeralda — botão principal */
+  --primary-pressed: #103526; /* verde mais escuro — botão principal pressionado */
+  --on-primary: #FFFFFF; /* texto branco sobre botão verde */
+
+  --secondary: #B5122B; /* vermelho rubi — botão secundário */
+  --on-secondary: #FFFFFF; /* texto branco sobre botão vermelho */
+
+  --accent: #C69A36; /* dourado intenso — destaque */
+  --on-accent: #39291E;
+
+  --success: #276344; /* verde de sucesso */
+  --on-success: #FFFFFF;
+
+  --warning: #E4BD63; /* dourado champanhe — alerta */
+  --on-warning: #39291E;
+
+  --danger: #A30F28; /* vermelho profundo — erro / ação destrutiva */
+  --on-danger: #FFFFFF;
+
+  /* ---- Tokens semânticos -------------------------------------------------
+   * Só aliases — nenhum valor novo, a camada de "intenção de uso" por cima
+   * dos primitivos acima. (`var(--x)` dentro de outra variável = "use o
+   * mesmo valor de --x".) */
+  --text-heading: var(--on-surface);
+  --text-body: var(--on-surface);
+  --text-muted: var(--on-surface-muted);
+  --text-link: var(--primary);
+  --text-link-hover: var(--primary-pressed);
+  --surface-page: var(--background);
+  --surface-card: var(--surface);
+  --border-subtle: var(--outline);
+  --focus-ring: var(--accent); /* contorno de foco de teclado */
+}
